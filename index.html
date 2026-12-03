@@ -8,8 +8,9 @@
   <title>Hamza &amp; Dilna | Wedding Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@500;600;700&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amiri:wght@400;700&family=Cinzel:wght@500;600;700&family=Lora:ital,wght@0,500;0,600;1,500&family=Manjari:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="refinements.css?v=2">
 </head>
 <body class="sealed">
 
@@ -34,7 +35,8 @@
       <div class="twinkles" aria-hidden="true"></div>
       <img class="couple" src="assets/web/couple-walk.webp" alt="" loading="lazy">
       <div class="copy">
-        <p class="ln"><span class="art art-ayah" role="img" aria-label="وَخَلَقْنَاكُمْ أَزْوَاجًا" lang="ar"></span></p>
+        <p class="ln arabic" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <p class="ln arabic ayah" lang="ar" dir="rtl">وَخَلَقْنَاكُمْ أَزْوَاجًا</p>
         <p class="ln quote">“And We created you in pairs.”</p>
         <p class="ln caps small label">Surah An-Naba · 78:8</p>
       </div>
@@ -45,7 +47,7 @@
       <div class="twinkles" aria-hidden="true"></div>
       <img class="couple" src="assets/web/couple-seated.webp" alt="" loading="lazy">
       <div class="copy">
-        <p class="ln"><span class="art art-bismillah" role="img" aria-label="بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ" lang="ar"></span></p>
+        <p class="ln arabic bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
         <p class="ln caps small label">In the name of Allah,<br>the Most Gracious, the Most Merciful</p>
         <p class="ln body lead">With the blessings of Allah<br>and our families, we warmly<br>invite you to the wedding of</p>
         <p class="ln script name">Hamza</p>
@@ -91,11 +93,11 @@
           <p class="ln script">Thank You</p>
         </div>
         <div class="copy thanks-mid">
-          <p class="ln pop"><span class="medallion"><img src="assets/web/rings.webp" alt="" loading="lazy"></span></p>
           <p class="ln body">Your presence and prayers<br>will make our day complete.</p>
           <p class="ln script name">Hamza &amp;<br>Dilna Fathima</p>
           <p class="ln caps small label">and families</p>
         </div>
+        <img class="closing-couple" src="assets/web/couple-back.webp" alt="" loading="lazy">
         <div class="copy thanks-foot">
           <div class="ln pop actions">
             <button class="btn primary" type="button" id="calendar">
@@ -109,6 +111,8 @@
       <div class="petals" aria-hidden="true"></div>
     </section>
   </main>
+
+  <button class="language" id="language" type="button" aria-label="Switch language to Malayalam">മലയാളം</button>
 
   <button class="sound" id="sound" type="button" aria-label="Stop the music" aria-pressed="true">
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -125,6 +129,6 @@
     <span class="gate-hint">Tap the seal to open</span>
   </button>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>

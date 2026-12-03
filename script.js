@@ -5,10 +5,43 @@ const music = document.querySelector('#music');
 const sound = document.querySelector('#sound');
 const scenes = [...document.querySelectorAll('.scene')];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const languageButton = document.querySelector('#language');
+const translations = [
+  ['.hero .label', 'വിവാഹ ക്ഷണം'],
+  ['.hero h1', 'ഹംസ'], ['.hero .script:not(h1)', 'ദിൽന ഫാത്തിമ'],
+  ['.hero-date', 'ഞായർ · 27 ഡിസംബർ 2026'],
+  ['.hint em', 'താഴേക്ക്'],
+  ['.verse .quote', '“നിങ്ങളെ നാം ഇണകളായി സൃഷ്ടിച്ചു.”'],
+  ['.verse .label', 'സൂറത്തു നബഅ് · 78:8'],
+  ['.invite .label', 'പരമകാരുണികനും കരുണാനിധിയുമായ<br>അല്ലാഹുവിന്റെ നാമത്തിൽ'],
+  ['.invite .lead', 'അല്ലാഹുവിന്റെ അനുഗ്രഹത്താലും<br>കുടുംബങ്ങളുടെ ആശംസകളോടെയും<br>വിവാഹത്തിലേക്ക് സ്നേഹപൂർവം ക്ഷണിക്കുന്നു'],
+  ['.invite .name:nth-of-type(4)', 'ഹംസ'],
+  ['.invite .body.small:nth-of-type(5)', 'അബ്ദുൽ റഷീദ് &amp; റസിയ ദമ്പതികളുടെ മകൻ<br>കുളുക്കല്ലൂർ, പട്ടാമ്പി, പാലക്കാട്'],
+  ['.invite .name:nth-of-type(7)', 'ദിൽന ഫാത്തിമ'],
+  ['.invite .body.small:nth-of-type(8)', 'അമീർ &amp; ഫൗസിയ ദമ്പതികളുടെ മകൾ<br>തെക്കേകാവുമ്മൽ'],
+  ['.when .label', 'തീയതി'], ['.date-side:first-child', 'ഞായർ'], ['.date-side:last-child', 'ഡിസംബർ'],
+  ['.time', 'രാവിലെ 11:30'], ['.when .label:nth-of-type(5)', 'സ്ഥലം'],
+  ['.venue', 'തെക്കേകാവുമ്മൽ'], ['.when .body', 'തിരുവള്ളൂർ'],
+  ['.thanks-top .label', 'സ്നേഹത്തോടെ'], ['.thanks-top .script', 'നന്ദി'],
+  ['.thanks-mid .body', 'നിങ്ങളുടെ സാന്നിധ്യവും പ്രാർത്ഥനയും<br>ഞങ്ങൾക്ക് അനുഗ്രഹമാണ്.'],
+  ['.thanks-mid .name', 'ഹംസ &amp;<br>ദിൽന ഫാത്തിമ'], ['.thanks-mid .label', 'കുടുംബാംഗങ്ങളും'],
+  ['.back', 'മുകളിലേക്ക്'], ['.gate-hint', 'ക്ഷണം തുറക്കാൻ തൊടൂ']
+].map(([selector, ml]) => { const node = document.querySelector(selector); return node && {node, en: node.innerHTML, ml}; }).filter(Boolean);
+let language = 'en';
+languageButton.addEventListener('click', () => {
+  language = language === 'en' ? 'ml' : 'en';
+  document.documentElement.lang = language;
+  document.body.classList.toggle('malayalam', language === 'ml');
+  translations.forEach(({node, en, ml}) => { node.innerHTML = language === 'ml' ? ml : en; });
+  languageButton.textContent = language === 'en' ? 'മലയാളം' : 'English';
+  languageButton.setAttribute('aria-label', language === 'en' ? 'Switch language to Malayalam' : 'Switch language to English');
+  document.querySelector('.btn.ghost').lastChild.textContent = language === 'ml' ? ' വഴി കാണാം' : ' Open in Maps';
+  document.querySelector('#calendar').lastChild.textContent = language === 'ml' ? ' കലണ്ടറിൽ ചേർക്കുക' : ' Add to calendar';
+});
 
 // The video is left just before its last frames, while the light inside the envelope is at its fullest.
 const OPENING_LEAVE_AT = 2.25;
-const PETAL_COUNT = 9;
+const PETAL_COUNT = 4;
 const TWINKLE_COUNT = 9;
 const REVEAL_AT = 0.3;
 
@@ -33,7 +66,7 @@ document.querySelectorAll('.twinkles').forEach(layer => {
 document.querySelectorAll('.petals').forEach(layer => {
   for (let i = 0; i < PETAL_COUNT; i++) {
     const petal = document.createElement('i');
-    petal.style.cssText = `--img:url('assets/web/petal-${(i % 6) + 1}.webp');--x:${rand(2, 92)}%;--s:${rand(2, 3.6)}cqh;--t:${rand(11, 19)}s;--d:${-rand(0, 19)}s;--drift:${rand(-14, 14)}cqw;--spin:${rand(-420, 420)}deg`;
+    petal.style.cssText = `--img:url('assets/web/falling-blossom.png');--x:${rand(8, 88)}%;--s:${rand(2.2, 3.3)}cqh;--t:${rand(18, 26)}s;--d:${-rand(0, 26)}s;--drift:${rand(-9, 9)}cqw;--spin:${rand(-180, 180)}deg`;
     layer.append(petal);
   }
 });
