@@ -41,7 +41,7 @@ languageButton.addEventListener('click', () => {
 
 // The video is left just before its last frames, while the light inside the envelope is at its fullest.
 const OPENING_LEAVE_AT = 2.25;
-const PETAL_COUNT = 4;
+const PETAL_COUNT = 6;
 const TWINKLE_COUNT = 9;
 const REVEAL_AT = 0.3;
 
@@ -66,7 +66,8 @@ document.querySelectorAll('.twinkles').forEach(layer => {
 document.querySelectorAll('.petals').forEach(layer => {
   for (let i = 0; i < PETAL_COUNT; i++) {
     const petal = document.createElement('i');
-    petal.style.cssText = `--img:url('assets/web/falling-blossom.png');--x:${rand(8, 88)}%;--s:${rand(2.2, 3.3)}cqh;--t:${rand(18, 26)}s;--d:${-rand(0, 26)}s;--drift:${rand(-9, 9)}cqw;--spin:${rand(-180, 180)}deg`;
+    const flower = i % 2 ? 'assets/web/petal-2.webp' : 'assets/web/falling-blossom.png';
+    petal.style.cssText = `--img:url('${flower}');--x:${rand(8, 88)}%;--s:${rand(2.8, 4.1)}cqh;--t:${rand(17, 25)}s;--d:${-rand(0, 25)}s;--drift:${rand(-9, 9)}cqw;--spin:${rand(-180, 180)}deg`;
     layer.append(petal);
   }
 });
