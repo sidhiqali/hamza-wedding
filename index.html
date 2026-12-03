@@ -8,21 +8,15 @@
   <title>Hamza &amp; Dilna | Wedding Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@500;600;700&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="sealed">
 
-  <main class="canvas" id="canvas">
-    <div class="bg landing on"></div>
-    <div class="bg verse"></div>
-    <div class="bg invite"></div>
-    <div class="bg when"></div>
-    <div class="bg closing"><i></i></div>
-    <div class="sheen"></div>
-    <div class="twinkles" id="twinkles" aria-hidden="true"></div>
-
-    <section class="scene hero on">
+  <main class="page" id="page">
+    <section class="scene hero">
+      <div class="bg landing"></div>
+      <div class="twinkles" aria-hidden="true"></div>
       <img class="couple" src="assets/web/couple-hands.webp" alt="Hamza and Dilna holding hands">
       <div class="copy">
         <p class="ln caps label">The wedding of</p>
@@ -31,10 +25,14 @@
         <p class="ln script">Dilna Fathima</p>
         <p class="ln caps hero-date">Sunday <i></i> 27 December 2026</p>
       </div>
+      <div class="petals" aria-hidden="true"></div>
+      <button class="hint" id="next" type="button"><em>Scroll</em><span></span></button>
     </section>
 
     <section class="scene verse">
-      <img class="couple" src="assets/web/couple-walk.webp" alt="">
+      <div class="bg verse"></div>
+      <div class="twinkles" aria-hidden="true"></div>
+      <img class="couple" src="assets/web/couple-walk.webp" alt="" loading="lazy">
       <div class="copy">
         <p class="ln"><span class="art art-ayah" role="img" aria-label="وَخَلَقْنَاكُمْ أَزْوَاجًا" lang="ar"></span></p>
         <p class="ln quote">“And We created you in pairs.”</p>
@@ -43,35 +41,39 @@
     </section>
 
     <section class="scene invite">
-      <img class="couple" src="assets/web/couple-seated.webp" alt="">
+      <div class="bg invite"></div>
+      <div class="twinkles" aria-hidden="true"></div>
+      <img class="couple" src="assets/web/couple-seated.webp" alt="" loading="lazy">
       <div class="copy">
         <p class="ln"><span class="art art-bismillah" role="img" aria-label="بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ" lang="ar"></span></p>
         <p class="ln caps small label">In the name of Allah,<br>the Most Gracious, the Most Merciful</p>
         <p class="ln body lead">With the blessings of Allah<br>and our families, we warmly<br>invite you to the wedding of</p>
         <p class="ln script name">Hamza</p>
         <p class="ln body small">Son of Abdul Rasheed &amp; Rasiya<br>Kulukallur, Pattambi, Palakkad</p>
-        <p class="ln"><img class="divider" src="assets/web/floral-divider.webp" alt=""></p>
+        <p class="ln"><img class="divider" src="assets/web/floral-divider.webp" alt="" loading="lazy"></p>
         <p class="ln script name">Dilna Fathima</p>
         <p class="ln body small">Daughter of Ameer &amp; Fousiya<br>Thekkekovummal</p>
       </div>
     </section>
 
     <section class="scene when">
-      <img class="couple" src="assets/web/couple-arm.webp" alt="">
+      <div class="bg when"></div>
+      <div class="twinkles" aria-hidden="true"></div>
+      <img class="couple" src="assets/web/couple-arm.webp" alt="" loading="lazy">
       <div class="copy">
         <p class="ln caps label">Save the date</p>
-        <div class="ln date" role="group" aria-label="Sunday 27 December 2026">
+        <div class="ln pop date" role="group" aria-label="Sunday 27 December 2026">
           <span class="date-side">Sunday</span>
           <span class="date-day">27</span>
           <span class="date-side">December</span>
         </div>
         <p class="ln caps year">2026</p>
         <p class="ln time">11:30 in the morning</p>
-        <p class="ln"><img class="divider" src="assets/web/floral-divider.webp" alt=""></p>
+        <p class="ln"><img class="divider" src="assets/web/floral-divider.webp" alt="" loading="lazy"></p>
         <p class="ln caps label">Venue</p>
         <p class="ln venue">Thekkekovummal</p>
         <p class="ln body">Thiruvallur</p>
-        <div class="ln actions">
+        <div class="ln pop actions">
           <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Thekkekovummal%2C+Thiruvallur%2C+Kerala" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>
             Open in Maps
@@ -81,43 +83,48 @@
     </section>
 
     <section class="scene closing">
+      <div class="bg closing"><i></i></div>
+      <div class="twinkles" aria-hidden="true"></div>
       <div class="fit">
-      <img class="couple" src="assets/web/couple-back.webp" alt="">
-      <div class="copy">
-        <p class="ln caps label">With love</p>
-        <p class="ln script">We look forward to<br>celebrating with you</p>
-      </div>
-      <div class="copy inner">
-        <div class="ln actions">
-          <button class="btn primary" type="button" id="calendar">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>
-            Add to calendar
-          </button>
+        <div class="copy thanks-top">
+          <p class="ln caps label">With love &amp; gratitude</p>
+          <p class="ln script">Thank You</p>
         </div>
-        <button class="ln back" type="button" id="replay">Back to the beginning</button>
+        <div class="copy thanks-mid">
+          <p class="ln pop"><span class="medallion"><img src="assets/web/rings.webp" alt="" loading="lazy"></span></p>
+          <p class="ln body">Your presence and prayers<br>will make our day complete.</p>
+          <p class="ln script name">Hamza &amp;<br>Dilna Fathima</p>
+          <p class="ln caps small label">and families</p>
+        </div>
+        <div class="copy thanks-foot">
+          <div class="ln pop actions">
+            <button class="btn primary" type="button" id="calendar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>
+              Add to calendar
+            </button>
+          </div>
+          <button class="ln back" type="button" id="replay">Back to the top</button>
+        </div>
       </div>
-      </div>
+      <div class="petals" aria-hidden="true"></div>
     </section>
-
-    <div class="petals" id="petals" aria-hidden="true"></div>
-    <p class="hint" aria-hidden="true"><span></span></p>
-    <button class="sound" id="sound" type="button" aria-label="Stop the music" aria-pressed="true">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/>
-        <path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11"/>
-        <path class="cross" d="M16 9.5l5 5M21 9.5l-5 5"/>
-      </svg>
-    </button>
-    <audio id="music" src="assets/audio/nasheed.mp3" preload="auto" loop></audio>
-
-    <button class="gate" id="gate" type="button" aria-label="Open the invitation" disabled>
-      <video id="opening" src="assets/envelope/opening.mp4" poster="assets/envelope/poster.jpg" muted playsinline preload="auto"></video>
-      <span class="gate-ring"></span>
-      <span class="gate-hint">Tap the seal to open</span>
-    </button>
   </main>
 
-  <div class="track" id="track"></div>
+  <button class="sound" id="sound" type="button" aria-label="Stop the music" aria-pressed="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/>
+      <path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11"/>
+      <path class="cross" d="M16 9.5l5 5M21 9.5l-5 5"/>
+    </svg>
+  </button>
+  <audio id="music" src="assets/audio/nasheed.mp3" preload="auto" loop></audio>
+
+  <button class="gate" id="gate" type="button" aria-label="Open the invitation" disabled>
+    <video id="opening" src="assets/envelope/opening.mp4" poster="assets/envelope/poster.jpg" muted playsinline preload="auto"></video>
+    <span class="gate-ring"></span>
+    <span class="gate-hint">Tap the seal to open</span>
+  </button>
+
   <script src="script.js"></script>
 </body>
 </html>
