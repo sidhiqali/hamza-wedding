@@ -66,7 +66,7 @@ document.querySelectorAll('.twinkles').forEach(layer => {
 document.querySelectorAll('.petals').forEach(layer => {
   for (let i = 0; i < PETAL_COUNT; i++) {
     const petal = document.createElement('i');
-    const flower = i % 2 ? 'assets/web/petal-2.webp' : 'assets/web/falling-blossom.png';
+    const flower = i % 2 ? 'assets/web/falling-blossom-blush.png' : 'assets/web/falling-blossom.png';
     petal.style.cssText = `--img:url('${flower}');--x:${rand(8, 88)}%;--s:${rand(2.8, 4.1)}cqh;--t:${rand(17, 25)}s;--d:${-rand(0, 25)}s;--drift:${rand(-9, 9)}cqw;--spin:${rand(-180, 180)}deg`;
     layer.append(petal);
   }
