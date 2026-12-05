@@ -418,21 +418,21 @@ img { display: block; }
 .gate[hidden] { display: none; }
 .gate video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .gate.leaving { opacity: 0; transform: scale(2.6); pointer-events: none; }
-.gate-ring {
+.gate-tap {
   position: absolute;
-  left: 50%;
-  top: 48.6%;
-  height: 19cqh;
-  aspect-ratio: 1;
-  border: 1.5px solid #c9a55c;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  opacity: 0;
-  animation: ring 2.2s ease-out infinite;
+  left: 59%;
+  top: 51%;
+  width: clamp(25px, 4.2cqh, 38px);
+  color: #fff6df;
+  filter: drop-shadow(0 2px 2px #4b1b10);
+  pointer-events: none;
+  animation: seal-tap 2.4s ease-in-out infinite;
 }
-@keyframes ring {
-  0% { transform: translate(-50%, -50%) scale(.9); opacity: .9; }
-  100% { transform: translate(-50%, -50%) scale(1.35); opacity: 0; }
+.gate-tap svg { display: block; width: 100%; height: auto; }
+@keyframes seal-tap {
+  0%, 55%, 100% { transform: translate(0, 0); opacity: .95; }
+  70% { transform: translate(-3px, -5px) scale(.94); opacity: 1; }
+  82% { transform: translate(0, 0); opacity: .95; }
 }
 .gate-hint {
   position: absolute;
@@ -449,16 +449,12 @@ img { display: block; }
 }
 @keyframes breathe { 50% { opacity: .45; } }
 .gate.playing .gate-hint { animation: none; opacity: 0; }
-.gate.playing .gate-ring { animation: burst .7s ease-out forwards; border-width: 3px; }
-@keyframes burst {
-  0% { transform: translate(-50%, -50%) scale(.8); opacity: 1; }
-  100% { transform: translate(-50%, -50%) scale(2.6); opacity: 0; }
-}
-.gate:disabled .gate-ring, .gate:disabled .gate-hint { animation: none; opacity: 0; }
+.gate.playing .gate-tap { animation: none; opacity: 0; }
+.gate:disabled .gate-tap, .gate:disabled .gate-hint { animation: none; opacity: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .gate, .bg, .couple, .ln { transition-duration: .01s !important; transition-delay: 0s !important; }
-  .gate-ring, .gate-hint, .hint { animation: none; }
+  .gate-tap, .gate-hint, .hint { animation: none; }
   .twinkles, .petals { display: none; }
 }
