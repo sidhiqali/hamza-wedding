@@ -59,4 +59,10 @@
   .verse .couple { height: 36cqh; }
   .invite .lead { font-size: 14px; }
   .invite .body.small { font-size: 12px; }
+  .closing .thanks-top { top: 31%; }
+  .closing .thanks-top .script { font-size: clamp(31px, 4.8cqh, 36px); }
+  .closing .thanks-mid { top: 40%; }
+  .closing .thanks-mid .body { font-size: clamp(13px, 2.2cqh, 15px); }
+  .closing .thanks-mid .name { font-size: clamp(25px, 4.2cqh, 30px); }
+  .closing-couple { height: 23%; }
 }
