@@ -418,19 +418,21 @@ img { display: block; }
 .gate[hidden] { display: none; }
 .gate video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .gate.leaving { opacity: 0; transform: scale(2.6); pointer-events: none; }
-.gate-glint {
+.gate-ring {
   position: absolute;
-  left: 42%;
-  top: 44%;
-  width: clamp(12px, 2.2cqh, 20px);
+  left: 50%;
+  top: 50.5%;
+  height: 18.5cqh;
   aspect-ratio: 1;
-  background: radial-gradient(circle, #fff8dd 0%, #f2d59a99 18%, transparent 70%);
+  border: 1px solid #dfc38b;
+  border-radius: 50%;
+  box-shadow: 0 0 7px #fff4d244;
   pointer-events: none;
-  animation: seal-glint 3s ease-in-out infinite;
+  animation: seal-ring 3s ease-in-out infinite;
 }
-@keyframes seal-glint {
-  0%, 100% { opacity: .25; transform: scale(.8); }
-  50% { opacity: .85; transform: scale(1.15); }
+@keyframes seal-ring {
+  0%, 100% { opacity: .25; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: .8; transform: translate(-50%, -50%) scale(1.05); }
 }
 .gate-hint {
   position: absolute;
@@ -447,12 +449,12 @@ img { display: block; }
 }
 @keyframes breathe { 50% { opacity: .45; } }
 .gate.playing .gate-hint { animation: none; opacity: 0; }
-.gate.playing .gate-glint { animation: none; opacity: 0; }
-.gate:disabled .gate-glint, .gate:disabled .gate-hint { animation: none; opacity: 0; }
+.gate.playing .gate-ring { animation: none; opacity: 0; }
+.gate:disabled .gate-ring, .gate:disabled .gate-hint { animation: none; opacity: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .gate, .bg, .couple, .ln { transition-duration: .01s !important; transition-delay: 0s !important; }
-  .gate-glint, .gate-hint, .hint { animation: none; }
+  .gate-ring, .gate-hint, .hint { animation: none; }
   .twinkles, .petals { display: none; }
 }
