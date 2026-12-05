@@ -7,25 +7,25 @@ const scenes = [...document.querySelectorAll('.scene')];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const languageButton = document.querySelector('#language');
 const translations = [
-  ['.hero .label', 'വിവാഹ ക്ഷണം'],
+  ['.hero .label', 'വിവാഹം'],
   ['.hero h1', 'ഹംസ'], ['.hero .script:not(h1)', 'ദിൽന ഫാത്തിമ'],
   ['.hero-date', 'തിങ്കൾ · 28 ഡിസംബർ 2026'],
-  ['.hint em', 'താഴേക്ക്'],
+  ['.hint em', 'താഴേക്ക് നീക്കുക'],
   ['.verse .quote', '“നിങ്ങളെ നാം ഇണകളായി സൃഷ്ടിച്ചു.”'],
   ['.verse .label', 'സൂറത്തു നബഅ് · 78:8'],
   ['.invite .label', 'പരമകാരുണികനും കരുണാനിധിയുമായ<br>അല്ലാഹുവിന്റെ നാമത്തിൽ'],
-  ['.invite .lead', 'അല്ലാഹുവിന്റെ അനുഗ്രഹത്താലും<br>കുടുംബങ്ങളുടെ ആശംസകളോടെയും<br>വിവാഹത്തിലേക്ക് സ്നേഹപൂർവം ക്ഷണിക്കുന്നു'],
+  ['.invite .lead', 'അല്ലാഹുവിന്റെ അനുഗ്രഹത്താൽ<br>വിവാഹ സുദിനത്തിലേക്ക്<br>സ്നേഹപൂർവ്വം ക്ഷണിക്കുന്നു'],
   ['.invite .name:nth-of-type(4)', 'ഹംസ'],
-  ['.invite .body.small:nth-of-type(5)', 'അബ്ദുൽ റഷീദ് &amp; റസിയ ദമ്പതികളുടെ മകൻ<br>കുളുക്കല്ലൂർ, പട്ടാമ്പി, പാലക്കാട്'],
+  ['.invite .body.small:nth-of-type(5)', 'അബ്ദുൽ റഷീദ് – റസിയ ദമ്പതികളുടെ മകൻ<br>കുളുക്കല്ലൂർ, പട്ടാമ്പി, പാലക്കാട്'],
   ['.invite .name:nth-of-type(7)', 'ദിൽന ഫാത്തിമ'],
-  ['.invite .body.small:nth-of-type(8)', 'അമീർ &amp; ഫൗസിയ ദമ്പതികളുടെ മകൾ<br>തെക്കേകാവുമ്മൽ'],
+  ['.invite .body.small:nth-of-type(8)', 'അമീർ – ഫൗസിയ ദമ്പതികളുടെ മകൾ<br>തെക്കെ കോവുമ്മൽ'],
   ['.when .label', 'തീയതി'], ['.date-side:first-child', 'തിങ്കൾ'], ['.date-side:last-child', 'ഡിസംബർ'],
   ['.time', 'രാവിലെ 11:30'], ['.when .label:nth-of-type(5)', 'സ്ഥലം'],
   ['.venue', 'ഗാലക്സി ഓഡിറ്റോറിയം'], ['.when .body', 'ചെമ്മൻകുഴി, വെള്ളപ്പുഴ'],
-  ['.thanks-top .label', 'സ്നേഹത്തോടെ'], ['.thanks-top .script', 'നന്ദി'],
-  ['.thanks-mid .body', 'നിങ്ങളുടെ സാന്നിധ്യവും പ്രാർത്ഥനയും<br>ഞങ്ങൾക്ക് അനുഗ്രഹമാണ്.'],
+  ['.thanks-top .label', 'സ്നേഹപൂർവ്വം'], ['.thanks-top .script', 'നന്ദി'],
+  ['.thanks-mid .body', 'സാന്നിധ്യവും പ്രാർത്ഥനയും<br>ഞങ്ങൾക്ക് അനുഗ്രഹമാണ്'],
   ['.thanks-mid .name', 'ഹംസ &amp;<br>ദിൽന ഫാത്തിമ'], ['.thanks-mid .label', 'കുടുംബാംഗങ്ങളും'],
-  ['.back', 'മുകളിലേക്ക്'], ['.gate-hint', 'ക്ഷണം തുറക്കാൻ തൊടൂ']
+  ['.back', 'തിരികെ മുകളിലേക്ക്'], ['.gate-hint', 'ക്ഷണം തുറക്കാൻ തൊടുക']
 ].map(([selector, ml]) => { const node = document.querySelector(selector); return node && {node, en: node.innerHTML, ml}; }).filter(Boolean);
 let language = 'en';
 languageButton.addEventListener('click', () => {
