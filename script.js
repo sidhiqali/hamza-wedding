@@ -22,10 +22,10 @@ const translations = [
   ['.when .label', 'തീയതി'], ['.date-side:first-child', 'തിങ്കൾ'], ['.date-side:last-child', 'ഡിസംബർ'],
   ['.time', 'രാവിലെ 11:30'], ['.when .label:nth-of-type(5)', 'സ്ഥലം'],
   ['.venue', 'ഗാലക്സി ഓഡിറ്റോറിയം'], ['.when .body', 'ചെമ്മൻകുഴി, വല്ലപ്പുഴ'],
-  ['.thanks-top .label', ''], ['.thanks-top .script', 'ഏവർക്കും സ്വാഗതം'],
+  ['.thanks-top .label', ''], ['.thanks-top .script', ''],
   ['.thanks-mid .body', ''],
   ['.thanks-mid .name', 'ഹംസ &amp;<br>ദിൽന ഫാത്തിമ'], ['.thanks-mid .label', 'കുടുംബാംഗങ്ങളും'],
-  ['.back', 'തിരികെ മുകളിലേക്ക്'], ['.gate-hint', 'ക്ഷണം തുറക്കാൻ തൊടുക']
+  ['.back', 'തിരികെ മുകളിലേക്ക്'], ['.gate-hint-text', 'ക്ഷണം തുറക്കാൻ സീലിൽ തൊടുക']
 ].map(([selector, ml]) => { const node = document.querySelector(selector); return node && {node, en: node.innerHTML, ml}; }).filter(Boolean);
 let language = 'en';
 languageButton.addEventListener('click', () => {
