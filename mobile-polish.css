@@ -44,7 +44,8 @@
   font-family: 'Noto Serif Malayalam', 'Manjari', serif;
 }
 .malayalam .script { font-weight: 600; }
-.malayalam .closing .thanks-top .script { font-family: 'Noto Serif Malayalam', 'Manjari', serif; }
+.malayalam .closing .thanks-top .script { font-family: 'Noto Serif Malayalam', 'Manjari', serif; font-size: clamp(20px, 5.5cqw, 26px); line-height: 1.4; }
+.malayalam .closing .thanks-top .label:empty, .malayalam .closing .thanks-mid .body:empty { display: none; }
 .malayalam .closing .thanks-mid .name { line-height: 1.3; }
 .malayalam .closing .thanks-mid .small { letter-spacing: 0; }
 
