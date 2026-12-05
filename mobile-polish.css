@@ -29,7 +29,11 @@
 .invite .body.small { font-size: clamp(14px, 1.75cqh, 18px); }
 .invite .name { font-size: clamp(34px, 5.1cqh, 48px); }
 .when .copy { width: min(78cqw, 35cqh); margin-left: 0; }
-.closing .thanks-mid { top: 39%; }
+.closing .thanks-top { top: 33%; width: 70%; }
+.closing .thanks-top .caps { font-size: clamp(10px, 2.5cqw, 12px); }
+.closing .thanks-top .script { font-size: clamp(36px, 10cqw, 50px); }
+.closing .thanks-mid { top: 43%; }
+.closing .thanks-mid .small { font-size: clamp(12px, 3cqw, 15px); font-weight: 700; letter-spacing: .16em; }
 .closing .thanks-foot .btn.primary { color: #6d402c; background: #f8eddbdf; border: 1px solid #ae8b60; border-radius: 999px; box-shadow: none; font-size: 11px; letter-spacing: .1em; padding: 0 18px; }
 
 .malayalam .invite .lead { font-size: clamp(13px, 1.7cqh, 18px); }
